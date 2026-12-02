@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b2b" />
+  <meta name="description" content="24 vánočních překvapení. Každý den nové okénko od 00:05." />
+  <title>Adventní kalendář · 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> ZIMNÍ PŘEKVAPENÍ</a>
+    <div class="top-actions">
+      <span class="year">VÁNOCE 2026</span>
+      <button id="accountBtn" class="ghost-btn">Přihlásit se</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> 24 DNÍ RADOSTI <span></span></div>
+      <h1>Odemkni si <em>kouzlo Vánoc.</em></h1>
+      <p class="intro">Každý den na tebe čeká nové překvapení. Jedno okénko, jeden malý důvod k radosti.</p>
+      <div class="countdown-wrap">
+        <div class="countdown"><span class="live-dot"></span><span id="statusText">Načítám kalendář…</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="progress-caption"><span id="openedCount">0 z 24 otevřeno</span><span>Čeká tě 24 překvapení</span></div>
+      </div>
+    </section>
+
+    <section class="calendar-section">
+      <div class="section-heading">
+        <div><span class="mini-label">TVŮJ PROSINEC</span><h2>Adventní kalendář</h2></div>
+        <div class="legend"><span class="legend-dot open"></span> Otevřeno <span class="legend-dot locked"></span> Ještě ne</div>
+      </div>
+      <div id="calendar" class="calendar" aria-label="Adventní kalendář s 24 okénky"></div>
+      <p class="timezone-note">Nové okénko se odemyká každý den v 00:05 (čas Europe/Prague).</p>
+    </section>
+
+    <section class="bottom-note">
+      <div class="sparkle">✧</div>
+      <div><strong>Malé překvapení každý den.</strong><p>Vrať se zítra. Další okénko už na tebe čeká.</p></div>
+      <div class="snowflake">❄</div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Zimní překvapení</span><span>Vyrobeno s vánoční náladou <b>✦</b></span></footer>
+
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close="auth"></div>
+    <div class="modal-card auth-card">
+      <button class="close" data-close="auth" aria-label="Zavřít">×</button>
+      <div class="modal-icon">✦</div><span class="mini-label">JEDEN ÚČET = JEDEN KALENDÁŘ</span>
+      <h2 id="authTitle">Přihlas se a otevři Vánoce</h2>
+      <p>Pošli si přihlašovací odkaz na e-mail. Bez hesla, jednoduše a bezpečně.</p>
+      <form id="authForm"><input id="email" type="email" placeholder="Tvůj e-mail" required autocomplete="email"><button class="primary-btn" type="submit">Poslat přihlašovací odkaz <span>→</span></button></form>
+      <div id="authMessage" class="form-message"></div>
+      <p class="fineprint">E-mail slouží pouze k přihlášení a uložení otevřených okének.</p>
+    </div>
+  </div>
+
+  <div id="couponModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="couponTitle">
+    <div class="modal-backdrop" data-close="coupon"></div>
+    <div class="modal-card coupon-card">
+      <button class="close" data-close="coupon" aria-label="Zavřít">×</button>
+      <div class="coupon-top"><span id="couponDay" class="day-tag">OKÉNKO 01</span><span class="gift">✧</span></div>
+      <div class="coupon-emoji" id="couponEmoji">🎁</div>
+      <span class="mini-label">DNEŠNÍ PŘEKVAPENÍ</span>
+      <h2 id="couponTitle">Překvapení</h2>
+      <p id="couponDescription"></p>
+      <div id="couponCodeWrap" class="code-wrap"><span>SLEVOVÝ KÓD</span><div><code id="couponCode"></code><button id="copyBtn" title="Zkopírovat kód">KOPÍROVAT</button></div></div>
+      <div class="coupon-meta" id="couponTerms"></div>
+      <a id="shopLink" class="primary-btn shop-btn" href="#" target="_blank" rel="noopener noreferrer">Přejít do obchodu <span>↗</span></a>
+      <p class="source-note" id="sourceNote"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
